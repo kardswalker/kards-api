@@ -1,6 +1,6 @@
 # Matches & Matchmaking
 
-This module covers the active match reconnection check (verified via live capture) as well as matchmaking lobby, mulligan, and match action endpoints (compiled from reverse-engineered server references).
+This module covers live-verified matchmaking, match start, mulligan, action sync, reconnect check, and post-match summary (including First Win of the Day) endpoints, alongside reference-based queue cancel, single-player lobby, spectate, and replay endpoints.
 
 - **Base URL**: `https://kards.live.1939api.com`
 - **Auth**: All endpoints require `Authorization: JWT <jwt>`

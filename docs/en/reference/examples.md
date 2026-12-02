@@ -1,12 +1,12 @@
 # Code Examples
 
-This page provides starter client snippets for both RESTful HTTP requests and WebSocket connections.
+This page provides starter client snippets for both HTTP requests and WebSocket connections.
 
 ::: warning Note
 The path (`/example/endpoint`), WebSocket URL, and token below are **placeholders** demonstrating headers, error handling, and structure. Replace them with real paths and credentials from the endpoint docs.
 :::
 
-## RESTful HTTP Example
+## HTTP Example
 
 Sending an authenticated `GET` request to `https://kards.live.1939api.com` with basic rate-limit handling:
 

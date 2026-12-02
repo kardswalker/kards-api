@@ -1,6 +1,6 @@
 # 错误码说明
 
-本页汇总调用 KARDS RESTful HTTP 与 WebSocket 接口时可能遇到的状态码、业务错误码及连接关闭码。
+本页汇总调用 KARDS HTTP 与 WebSocket 接口时可能遇到的状态码、业务错误码及连接关闭码。
 
 ## HTTP 状态码
 
@@ -19,7 +19,7 @@
 
 ## 业务错误码
 
-RESTful 接口错误响应统一包含 `error`（含 `code` 与 `description`）、`message` 与 `status_code` 字段（详见 [ApiErrorResponse](/reference/models#错误响应模型-apierrorresponse)）。以下表格记录已实测的业务错误码：
+HTTP 接口错误响应统一包含 `error`（含 `code` 与 `description`）、`message` 与 `status_code` 字段（详见 [ApiErrorResponse](/reference/models#错误响应模型-apierrorresponse)）。以下表格记录已实测的业务错误码：
 
 | `error.code` | `error.description` | 关联 HTTP 状态码 | 说明 | 建议处理 |
 | :--- | :--- | :--- | :--- | :--- |

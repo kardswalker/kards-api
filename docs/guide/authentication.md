@@ -1,6 +1,6 @@
 # 认证与鉴权
 
-本文档说明访问 KARDS RESTful HTTP 与 WebSocket 接口时的认证与鉴权整体流程。
+本文档说明访问 KARDS HTTP 与 WebSocket 接口时的认证与鉴权整体流程。
 
 ## 认证流程概览
 
@@ -16,7 +16,7 @@
     |
     | <------- 3. 返回 RS256 JWT (有效期 24h) & websocketurl ---
     |
-    |  4. 携带凭证访问后续 REST API 或连接 wss://ws.live.1939api.com/ws
+    |  4. 携带凭证访问后续 HTTP 接口或连接 wss://ws.live.1939api.com/ws
     +---------------------------------------------------------->
 ```
 
@@ -35,9 +35,9 @@
 
 ## 携带凭证方式
 
-### RESTful HTTP 请求
+### HTTP 请求
 
-已实测确认，登录后的 RESTful HTTP 请求通过 `Authorization` 请求头携带 `jwt`，**前缀为 `JWT`（而非 `Bearer`）**：
+已实测确认，登录后的 HTTP 请求通过 `Authorization` 请求头携带 `jwt`，**前缀为 `JWT`（而非 `Bearer`）**：
 
 ```http
 Authorization: JWT <YOUR_JWT>
@@ -49,7 +49,7 @@ Authorization: JWT <YOUR_JWT>
 
 WebSocket 地址为 `wss://ws.live.1939api.com/ws`（由 `POST /session` 响应中的 `server_options.websocketurl` 下发）。实测握手阶段需注意两点：
 
-1. **请求头直接传裸 JWT**：使用 `Authorization: <jwt>`（**不带** `JWT ` 或 `Bearer ` 前缀，与 RESTful HTTP 的 `Authorization: JWT <jwt>` 不同）。
+1. **请求头直接传裸 JWT**：使用 `Authorization: <jwt>`（**不带** `JWT ` 或 `Bearer ` 前缀，与 HTTP 接口的 `Authorization: JWT <jwt>` 不同）。
 2. **携带子协议**：`Sec-WebSocket-Protocol: wss`。
 
 ## 令牌生命周期与刷新

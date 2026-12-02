@@ -1,6 +1,6 @@
 # KARDS API Documentation / KARDS API 文档
 
-Community-maintained bilingual (Simplified Chinese & English) documentation for the **KARDS** WWII collectible card game API (RESTful HTTP & WebSocket), built with [VitePress](https://vitepress.dev/).
+Community-maintained bilingual (Simplified Chinese & English) documentation for the **KARDS** WWII collectible card game API (HTTP & WebSocket), built with [VitePress](https://vitepress.dev/).
 
 面向社区与第三方开发者的二战卡牌游戏 **KARDS** 官方 API 社区文档，基于 [VitePress](https://vitepress.dev/) 构建，提供中英双语支持。
 
@@ -39,7 +39,7 @@ npm run docs:preview
 ├── docs/                          # VitePress root (zh-CN)
 │   ├── .vitepress/                # VitePress config & custom theme
 │   ├── guide/                     # Overview, auth, conventions, errors, notes
-│   ├── rest/                      # RESTful HTTP API docs
+│   ├── rest/                      # HTTP API docs
 │   ├── websocket/                 # WebSocket API docs
 │   ├── reference/                 # Data models & code examples
 │   └── en/                        # English mirror (/en/)

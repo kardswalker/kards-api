@@ -246,7 +246,7 @@ export interface SessionResponse {
 
 ### 错误响应模型 (`ApiErrorResponse`)
 
-已实测的标准 RESTful HTTP 错误响应结构（如 `POST /session` 返回 `404` 时的响应体）。
+已实测的标准 HTTP 错误响应结构（如 `POST /session` 返回 `404` 时的响应体）。
 
 ```ts
 export interface ApiErrorDetail {
@@ -801,10 +801,7 @@ export interface UpdateAchievementsRequest {
 
 ## 核心领域模型规划
 
-以下模块模型将在收集到对应接口响应样本后补充完整定义：
+以下模块模型将在收集到对应接口或静态资源样本后补充完整定义：
 
-- **Player / Profile（玩家档案）**：`待补充`
-- **Card（卡牌元数据）**：`待补充`
-- **Deck（卡组结构）**：`待补充`
-- **Match（对局记录与状态）**：`待补充`
+- **Card（完整静态卡牌元数据）**：`待补充`
 - **LeaderboardEntry（排行榜条目）**：`待补充`

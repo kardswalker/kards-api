@@ -4,21 +4,21 @@ layout: home
 hero:
   name: KARDS API
   text: Unofficial Community Docs
-  tagline: API reference for the KARDS WWII collectible card game (RESTful HTTP & WebSocket)
+  tagline: API reference for the KARDS WWII collectible card game (HTTP & WebSocket)
   actions:
     - theme: brand
       text: Overview & Disclaimer
       link: /en/guide/overview
     - theme: alt
-      text: RESTful HTTP API
+      text: HTTP API
       link: /en/rest/
     - theme: alt
       text: WebSocket API
       link: /en/websocket/
 
 features:
-  - title: Hybrid REST & WebSocket
-    details: Covers both HTTPS RESTful endpoints and real-time WebSocket protocols with consistent payload specifications.
+  - title: Hybrid HTTP & WebSocket
+    details: Covers both HTTPS endpoints and real-time WebSocket protocols with consistent payload specifications.
   - title: Auth & Shared Conventions
     details: Documents authentication flows, common request headers, response wrappers, pagination, and encoding rules.
   - title: Error Codes & Data Models
@@ -33,6 +33,6 @@ This is an **unofficial, community-maintained** documentation project and is **n
 
 ## Base URL Conventions
 
-- **REST Base URL**: `https://kards.live.1939api.com`
+- **HTTP Base URL**: `https://kards.live.1939api.com`
 - **WebSocket Endpoint**: `wss://ws.live.1939api.com/ws` (returned by [`POST /session`](/en/rest/auth); see [WebSocket Overview](/en/websocket/))
 - **Versioning**: No fixed global version prefix (such as `/v1`) is assumed. Any endpoint-specific path or header requirements will be noted on the corresponding page.

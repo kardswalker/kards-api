@@ -2,7 +2,7 @@
 
 <ApiBadge method="WS" /> 实时通信协议
 
-KARDS 服务端除 RESTful HTTP 外，还通过 WebSocket 提供实时状态推送与双向通知能力。
+KARDS 服务端除 HTTP 接口外，还通过 WebSocket 提供实时状态推送与双向通知能力。
 
 ## 连接端点与握手（已实测）
 
@@ -11,8 +11,8 @@ KARDS 服务端除 RESTful HTTP 外，还通过 WebSocket 提供实时状态推�
 - **服务端响应特征**：`101 Switching Protocols`（响应头 `Server: Python/3.13 aiohttp/3.14.3`、`Sec-WebSocket-Protocol: wss`）
 - **鉴权方式**：在 HTTP Upgrade 握手请求头中直接传递裸 `jwt`
 
-::: warning 与 RESTful HTTP 鉴权头格式的区别
-- **RESTful HTTP** 使用 `Authorization: JWT <jwt>`（带 `JWT ` 前缀）。
+::: warning 与 HTTP 接口鉴权头格式的区别
+- **HTTP 接口** 使用 `Authorization: JWT <jwt>`（带 `JWT ` 前缀）。
 - **WebSocket 握手** 实测使用 `Authorization: <jwt>`（**不带** `JWT ` 或 `Bearer ` 前缀），同时携带 `Sec-WebSocket-Protocol: wss` 与 `Origin: http://ws.live.1939api.com`。
 :::
 
@@ -76,7 +76,7 @@ Authorization: <REDACTED_JWT>
 | `Server -> Client` | `ping` | `pong` | 心跳响应（`sender` 为当前玩家数字 ID，`context` 为 `""`） |
 | `Bidirectional` | `notification` | `websocketcheck` | 对局开始时的 WebSocket 连通性检查（`context` 为序列化 JSON） |
 | `Bidirectional` | `notification` | `im_here` | 对局内在线保活/存在感通知（`context` 为 `""`，`receiver` 为对手 `player_id`） |
-| `Bidirectional` | `notification` | `matchaction` | 通知对手已通过 REST 提交新对局动作（`context` 为序列化 JSON，`int_1` 为 `match_id`） |
+| `Bidirectional` | `notification` | `matchaction` | 通知对手已通过 HTTP 接口提交新对局动作（`context` 为序列化 JSON，`int_1` 为 `match_id`） |
 | `Bidirectional` | `touchcard` | `<card_instance_id>` | 对局中卡牌悬停/触碰同步（`message` 为卡牌实例 ID 字符串如 `"55"`，`context` 为 `"1"`，`receiver` 为对手 `player_id`） |
 | `Client -> Server` | *(Close Frame)* | `code=1000` | 客户端正常退出游戏时发送标准关闭帧 `1000` |
 

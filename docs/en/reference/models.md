@@ -246,7 +246,7 @@ export interface SessionResponse {
 
 ### Error Payload (`ApiErrorResponse`)
 
-Verified RESTful HTTP error response structure (e.g., `404 Not Found` from `POST /session`).
+Verified HTTP error response structure (e.g., `404 Not Found` from `POST /session`).
 
 ```ts
 export interface ApiErrorDetail {
@@ -801,10 +801,7 @@ export interface UpdateAchievementsRequest {
 
 ## Domain Models Roadmap
 
-Full schemas for the following entities will be added alongside their endpoint docs:
+Full schemas for the following remaining entities will be added alongside their endpoint or static-data specs:
 
-- **Player / Profile**: `TBD`
-- **Card**: `TBD`
-- **Deck**: `TBD`
-- **Match**: `TBD`
+- **Card (Full Static Card Metadata)**: `TBD`
 - **LeaderboardEntry**: `TBD`

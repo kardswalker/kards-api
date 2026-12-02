@@ -2,7 +2,7 @@
 
 <ApiBadge method="WS" /> Real-time Messaging Protocol
 
-Alongside RESTful HTTP endpoints, KARDS uses a WebSocket connection for real-time server pushes and bidirectional notifications.
+Alongside HTTP endpoints, KARDS uses a WebSocket connection for real-time server pushes and bidirectional notifications.
 
 ## Connection & Handshake (Verified)
 
@@ -11,8 +11,8 @@ Alongside RESTful HTTP endpoints, KARDS uses a WebSocket connection for real-tim
 - **Server Signature**: `101 Switching Protocols` (`Server: Python/3.13 aiohttp/3.14.3`, `Sec-WebSocket-Protocol: wss`)
 - **Authentication**: Raw `jwt` passed directly in the HTTP Upgrade `Authorization` header
 
-::: warning Difference from RESTful HTTP Auth Header
-- **RESTful HTTP** uses `Authorization: JWT <jwt>` (with the `JWT ` prefix).
+::: warning Difference from HTTP Auth Header
+- **HTTP** uses `Authorization: JWT <jwt>` (with the `JWT ` prefix).
 - **WebSocket Handshake** uses `Authorization: <jwt>` (**raw JWT with NO `JWT ` or `Bearer ` prefix**), along with `Sec-WebSocket-Protocol: wss` and `Origin: http://ws.live.1939api.com`.
 :::
 
@@ -76,7 +76,7 @@ WebSocket text frames use a 6-field JSON envelope (see [WsMessage](/en/reference
 | `Server -> Client` | `ping` | `pong` | Heartbeat response (`sender` is player ID, `context` is `""`) |
 | `Bidirectional` | `notification` | `websocketcheck` | In-match WebSocket connectivity check (`context`: stringified JSON) |
 | `Bidirectional` | `notification` | `im_here` | In-match presence ping (`context`: `""`, `receiver`: opponent `player_id`) |
-| `Bidirectional` | `notification` | `matchaction` | Notifies opponent that new match actions were posted via REST (`context`: stringified JSON with `int_1` = `match_id`) |
+| `Bidirectional` | `notification` | `matchaction` | Notifies opponent that new match actions were posted via HTTP (`context`: stringified JSON with `int_1` = `match_id`) |
 | `Bidirectional` | `touchcard` | `<card_instance_id>` | In-match card hover/focus sync (`message`: card instance ID string e.g. `"55"`, `context`: `"1"`, `receiver`: opponent `player_id`) |
 | `Client -> Server` | *(Close Frame)* | `code=1000` | Clean client shutdown close frame (`1000`) |
 

@@ -19,7 +19,7 @@ This page documents standard HTTP status codes, KARDS domain error codes, and We
 
 ## Domain Error Codes
 
-RESTful error responses return a top-level `error` object (`code` and `description`), `message`, and `status_code` (see [ApiErrorResponse](/en/reference/models#error-payload-apierrorresponse)). Verified domain error codes:
+HTTP error responses return a top-level `error` object (`code` and `description`), `message`, and `status_code` (see [ApiErrorResponse](/en/reference/models#error-payload-apierrorresponse)). Verified domain error codes:
 
 | `error.code` | `error.description` | HTTP Status | Description | Recommended Action |
 | :--- | :--- | :--- | :--- | :--- |

@@ -1,6 +1,6 @@
 # 对局与匹配
 
-本模块包含客户端断线重连检查（已通过抓包验证）以及匹配大厅、调度（Mulligan）与对局动作同步接口（参考逆向服务端整理）。
+本模块包含匹配大厅、开局同步、起手调度（Mulligan）、对局动作同步、重连检查与结算（含每日首胜）等已实测接口，以及取消匹配、单人大厅、观战与回放接口（参考整理）。
 
 - **Base URL**：`https://kards.live.1939api.com`
 - **认证要求**：所有接口均需携带 `Authorization: JWT <jwt>`
@@ -112,7 +112,7 @@ null
 - <ApiBadge method="PUT" /> `/matches/v2/{match_id}` — 场景加载握手与结束对局：
   - 加载完成握手：`{ "action": "lvl-loaded" }` → `200 OK` `{ "otherPlayerReady": 1 }`
   - 结束对局：`{ "a": "<encrypted_packet>" }`（加密后的 `end-match` 指令）→ `200 OK` 纯文本 `OK`
-- <ApiBadge method="POST" /> `/matches/v2/{match_id}/mulligan` — 提交起手换牌选择（请求体含 `discarded_card_ids` 与 `cards` 列表），返回 `201 Created` `{ "deck": [...], "replacement_cards": [...] }`。
+- <ApiBadge method="POST" /> `/matches/v2/{match_id}/mulligan` — 提交起手调度（Mulligan）选择（请求体含 `discarded_card_ids` 与 `cards` 列表），返回 `201 Created` `{ "deck": [...], "replacement_cards": [...] }`。
 - <ApiBadge method="GET" /> `/matches/v2/{match_id}/mulligan/left` — 查询左侧玩家调度结果（返回 `{ "deck": [...], "replacement_cards": [...] }`）。
 - <ApiBadge method="GET" /> `/matches/v2/{match_id}/mulligan/right` — 查询右侧玩家调度结果（返回 `{ "deck": [...], "replacement_cards": [...] }`）。
 - <ApiBadge method="POST" /> `/matches/v2/{match_id}/actions` — 上报本地出牌/攻击/结束回合动作，请求体为 `{ "a": "<encrypted_action_packet>" }`，返回 `201 Created` 纯文本 `OK`。

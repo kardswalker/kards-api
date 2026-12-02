@@ -1,12 +1,12 @@
 # 调用示例
 
-本页提供针对 KARDS API（RESTful HTTP 与 WebSocket）的通用客户端调用骨架示例。
+本页提供针对 KARDS API（HTTP 与 WebSocket）的通用客户端调用骨架示例。
 
 ::: warning 提示
 以下示例中的接口路径（`/example/endpoint`）、WebSocket 地址及 Token 均为**占位符**，用于演示请求结构、鉴权头与错误处理方式。实际调用时请替换为具体接口文档中的真实路径与有效凭证。
 :::
 
-## RESTful HTTP 请求示例
+## HTTP 请求示例
 
 以下示例演示如何向 `https://kards.live.1939api.com` 发起带鉴权头的 `GET` 请求，并处理常见错误状态。
 

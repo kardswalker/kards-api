@@ -4,21 +4,21 @@ layout: home
 hero:
   name: KARDS API
   text: 非官方社区开发文档
-  tagline: 面向社区与第三方开发者的二战卡牌游戏 KARDS 接口参考（RESTful HTTP & WebSocket）
+  tagline: 面向社区与第三方开发者的二战卡牌游戏 KARDS 接口参考（HTTP & WebSocket）
   actions:
     - theme: brand
       text: 快速开始与免责声明
       link: /guide/overview
     - theme: alt
-      text: RESTful HTTP API
+      text: HTTP 接口
       link: /rest/
     - theme: alt
       text: WebSocket API
       link: /websocket/
 
 features:
-  - title: REST & WebSocket 混合协议
-    details: 涵盖基于 HTTPS 的 RESTful 接口与实时通信 WebSocket 协议，统一规范请求与消息格式。
+  - title: HTTP & WebSocket 混合协议
+    details: 涵盖基于 HTTPS 的 HTTP 接口与实时通信 WebSocket 协议，统一规范请求与消息格式。
   - title: 认证与公共规范
     details: 系统整理认证鉴权流程、公共请求头、响应包裹结构及通用分页与编码约定。
   - title: 错误码与数据模型
@@ -33,6 +33,6 @@ features:
 
 ## 接口基址约定
 
-- **REST Base URL**：`https://kards.live.1939api.com`
+- **HTTP Base URL**：`https://kards.live.1939api.com`
 - **WebSocket Endpoint**：`wss://ws.live.1939api.com/ws`（由 [`POST /session`](/rest/auth) 下发，参见 [WebSocket 协议与总览](/websocket/)）
 - **版本说明**：本接口体系不采用固定版本号路径前缀，若具体接口存在特殊路径或协议头约定，将在对应页面单独说明。

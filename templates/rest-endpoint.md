@@ -90,7 +90,7 @@ import requests
 
 url = "https://kards.live.1939api.com/path/to/endpoint"
 headers = {
-    "Authorization": "Bearer <REDACTED_TOKEN>",
+    "Authorization": "JWT <REDACTED_JWT>",
     "Accept": "application/json",
 }
 
@@ -103,7 +103,7 @@ print(response.json())
 const response = await fetch("https://kards.live.1939api.com/path/to/endpoint", {
   method: "GET",
   headers: {
-    Authorization: "Bearer <REDACTED_TOKEN>",
+    Authorization: "JWT <REDACTED_JWT>",
     Accept: "application/json",
   },
 });

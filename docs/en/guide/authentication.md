@@ -1,6 +1,6 @@
 # Authentication
 
-This page describes the authentication and session lifecycle for the KARDS RESTful HTTP and WebSocket APIs.
+This page describes the authentication and session lifecycle for the KARDS HTTP and WebSocket APIs.
 
 ## Authentication Flow Overview
 
@@ -16,7 +16,7 @@ After launch, the official client executes the following bootstrap and login seq
     |
     | <------- 3. RS256 JWT (24h lifetime) & websocketurl ------
     |
-    |  4. Use session token for REST APIs & wss://ws.live.1939api.com/ws
+    |  4. Use session token for HTTP APIs & wss://ws.live.1939api.com/ws
     +----------------------------------------------------------->
 ```
 
@@ -35,9 +35,9 @@ Currently verified via [`POST /session`](/en/rest/auth):
 
 ## Attaching Credentials
 
-### RESTful HTTP Requests
+### HTTP Requests
 
-Verified from post-login requests: authenticated RESTful HTTP calls pass `jwt` in the `Authorization` header using the **`JWT` scheme (not `Bearer`)**:
+Verified from post-login requests: authenticated HTTP calls pass `jwt` in the `Authorization` header using the **`JWT` scheme (not `Bearer`)**:
 
 ```http
 Authorization: JWT <YOUR_JWT>
@@ -49,7 +49,7 @@ Authorization: JWT <YOUR_JWT>
 
 The WebSocket endpoint is `wss://ws.live.1939api.com/ws` (returned in `POST /session` under `server_options.websocketurl`). Verified handshake requirements:
 
-1. **Raw JWT in Header**: Pass `Authorization: <jwt>` (**without** a `JWT ` or `Bearer ` prefix, unlike RESTful HTTP which uses `Authorization: JWT <jwt>`).
+1. **Raw JWT in Header**: Pass `Authorization: <jwt>` (**without** a `JWT ` or `Bearer ` prefix, unlike HTTP requests which use `Authorization: JWT <jwt>`).
 2. **Subprotocol**: Include `Sec-WebSocket-Protocol: wss`.
 
 ## Token Lifecycle & Refresh

@@ -1,6 +1,6 @@
 # Cards & Decks
 
-This module covers the player's card collection and unopened packs (verified via live captures), alongside deck CRUD endpoints (documented from reverse-engineered server references).
+This module covers the player's card collection, gold card conversion, unopened packs, preset decks, and deck management endpoints.
 
 - **Base URL**: `https://kards.live.1939api.com`
 - **Auth**: All endpoints require `Authorization: JWT <jwt>`

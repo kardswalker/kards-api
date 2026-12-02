@@ -40,11 +40,11 @@ export default defineConfig({
       label: '简体中文',
       lang: 'zh-CN',
       title: 'KARDS API 文档',
-      description: '二战卡牌游戏 KARDS 官方 API 社区文档（RESTful HTTP & WebSocket）',
+      description: '二战卡牌游戏 KARDS 官方 API 社区文档（HTTP & WebSocket）',
       themeConfig: {
         nav: [
           { text: '指南', link: '/guide/overview' },
-          { text: 'REST API', link: '/rest/' },
+          { text: 'HTTP 接口', link: '/rest/' },
           { text: 'WebSocket', link: '/websocket/' },
           { text: '参考', link: '/reference/models' }
         ],
@@ -61,10 +61,10 @@ export default defineConfig({
             ]
           },
           {
-            text: 'RESTful HTTP API',
+            text: 'HTTP 接口',
             collapsed: false,
             items: [
-              { text: 'REST 总览', link: '/rest/' },
+              { text: 'HTTP 总览', link: '/rest/' },
               { text: '系统与配置', link: '/rest/system' },
               { text: '认证与会话', link: '/rest/auth' },
               { text: '玩家与档案', link: '/rest/player' },
@@ -119,11 +119,11 @@ export default defineConfig({
       lang: 'en-US',
       link: '/en/',
       title: 'KARDS API Docs',
-      description: 'Community documentation for the KARDS WWII card game API (RESTful HTTP & WebSocket)',
+      description: 'Community documentation for the KARDS WWII card game API (HTTP & WebSocket)',
       themeConfig: {
         nav: [
           { text: 'Guide', link: '/en/guide/overview' },
-          { text: 'REST API', link: '/en/rest/' },
+          { text: 'HTTP API', link: '/en/rest/' },
           { text: 'WebSocket', link: '/en/websocket/' },
           { text: 'Reference', link: '/en/reference/models' }
         ],
@@ -140,10 +140,10 @@ export default defineConfig({
             ]
           },
           {
-            text: 'RESTful HTTP API',
+            text: 'HTTP API',
             collapsed: false,
             items: [
-              { text: 'REST Overview', link: '/en/rest/' },
+              { text: 'HTTP Overview', link: '/en/rest/' },
               { text: 'System & Config', link: '/en/rest/system' },
               { text: 'Auth & Session', link: '/en/rest/auth' },
               { text: 'Player & Profile', link: '/en/rest/player' },

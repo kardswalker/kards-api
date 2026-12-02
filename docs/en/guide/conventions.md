@@ -1,6 +1,6 @@
 # Headers & Response Format
 
-This page defines the shared HTTP headers, method semantics, response wrappers, and data formatting conventions used across the REST API.
+This page defines the shared HTTP headers, method semantics, response wrappers, and data formatting conventions used across the HTTP API.
 
 ## Common Request Headers
 
