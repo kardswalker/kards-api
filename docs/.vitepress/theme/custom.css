@@ -1,0 +1,73 @@
+.api-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+  vertical-align: middle;
+  margin-right: 6px;
+  border: 1px solid transparent;
+}
+
+.api-badge--get {
+  color: #067647;
+  background-color: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.api-badge--post {
+  color: #175cd3;
+  background-color: rgba(59, 130, 246, 0.14);
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+.api-badge--put {
+  color: #b54708;
+  background-color: rgba(245, 158, 11, 0.14);
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.api-badge--patch {
+  color: #0e7490;
+  background-color: rgba(6, 182, 212, 0.14);
+  border-color: rgba(6, 182, 212, 0.35);
+}
+
+.api-badge--delete {
+  color: #b42318;
+  background-color: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.api-badge--ws {
+  color: #6941c6;
+  background-color: rgba(139, 92, 246, 0.14);
+  border-color: rgba(139, 92, 246, 0.35);
+}
+
+.dark .api-badge--get {
+  color: #6ce9a6;
+}
+
+.dark .api-badge--post {
+  color: #84caff;
+}
+
+.dark .api-badge--put {
+  color: #fec84b;
+}
+
+.dark .api-badge--patch {
+  color: #67e8f9;
+}
+
+.dark .api-badge--delete {
+  color: #fda29b;
+}
+
+.dark .api-badge--ws {
+  color: #d6bbfb;
+}
