@@ -1,6 +1,6 @@
 # 对局与匹配
 
-本模块包含匹配大厅、开局同步、起手调度（Mulligan）、对局动作同步、重连检查与结算（含每日首胜）等已实测接口，以及取消匹配、单人大厅、观战与回放接口（参考整理）。
+本模块包含匹配大厅（含人机对局）、开局同步、起手调度（Mulligan）、对局动作同步、重连检查与结算（含每日首胜）等已实测接口，以及取消匹配、观战与回放接口（参考整理）。
 
 - **Base URL**：`https://kards.live.1939api.com`
 - **认证要求**：所有接口均需携带 `Authorization: JWT <jwt>`
@@ -87,7 +87,7 @@ null
 
 ## 匹配大厅与对局流程（已实测）
 
-以下核心匹配、开局同步、起手调度（Mulligan）与对局动作同步接口均已通过线上对局抓包校验（单人大厅、取消匹配、观战与回放仍标注参考整理）。
+以下核心匹配、单人/人机大厅、开局同步、起手调度（Mulligan）与对局动作同步接口均已通过线上对局抓包校验（取消匹配、观战与回放仍标注参考整理）。
 
 ### 匹配大厅
 
@@ -99,9 +99,19 @@ null
     "extra_data": " validate_turn_switches:1 "
   }
   ```
+- <ApiBadge method="POST" /> `/singleplayerlobby` — 创建单人/天梯人机对局大厅，成功返回 `201 Created` 纯文本 `OK`：
+  ```json
+  {
+    "player_id": 10000001,
+    "deck_id": 20000001,
+    "extra_data": {
+      "match_type": "battle",
+      "validate_turn_switches": 1
+    }
+  }
+  ```
 - <ApiBadge method="DELETE" /> `/lobbyplayers` — 取消匹配 / 离开大厅队列（JSON 请求体含 `player_id`，参考整理）
 - <ApiBadge method="DELETE" /> `/lobbyplayers/leave` — 取消匹配（查询参数变体：`?playerId={player_id}`，参考整理）
-- <ApiBadge method="POST" /> `/singleplayerlobby` — 创建单人/人机对局大厅（参考整理）
 
 ### 对局生命周期 (`/matches/v2/`)
 

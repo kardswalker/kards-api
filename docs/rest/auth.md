@@ -57,8 +57,8 @@
 | `version` | `string` | 是 | 客户端版本号（实测与 `build` 一致） |
 | `app_guid` | `string` | 是 | 应用标识，固定为 `"Kards"` |
 | `platform_type` | `string` | 是 | 操作系统类型，例如 `"Windows"` |
-| `platform_version` | `string` | 否 | 操作系统详细版本字符串 |
-| `platform_info` | `string` | 否 | **序列化后的 JSON 字符串**，包含硬件与环境信息（见下表） |
+| `platform_version` | `string` | 是 | 操作系统详细版本字符串 |
+| `platform_info` | `string` | 是 | **序列化后的 JSON 字符串**，包含硬件与环境信息（见下表） |
 | `account_linking` | `string` | 否 | 账号绑定参数；普通设备登录时为空字符串 `""` |
 | `language` | `string` | 推荐 | 客户端界面语言代码，例如 `"zh-Hans"` |
 | `automatic_account_creation` | `boolean` | 否 | 当设备标识符未绑定任何账号时，是否自动新建一个 KARDS 账号（`true`） |
@@ -333,6 +333,8 @@ curl -X POST "https://kards.live.1939api.com/session" \
     "platform_type": "Windows",
     "app_guid": "Kards",
     "version": "Kards 1.61.27589.launcher",
+    "platform_info": "{\"device_profile\":\"Windows\",\"hash\":\"<REDACTED_HARDWARE_HASH>\",\"locale\":\"en-US\"}",
+    "platform_version": "Windows 10 (22H2) [10.0.19045.6466] ",
     "account_linking": "",
     "language": "zh-Hans",
     "automatic_account_creation": true,
@@ -361,6 +363,12 @@ payload = {
     "platform_type": "Windows",
     "app_guid": "Kards",
     "version": "Kards 1.61.27589.launcher",
+    "platform_info": json.dumps({
+        "device_profile": "Windows",
+        "hash": os.environ["KARDS_HW_HASH"],
+        "locale": "en-US",
+    }),
+    "platform_version": "Windows 10 (22H2) [10.0.19045.6466] ",
     "account_linking": "",
     "language": "zh-Hans",
     "automatic_account_creation": True,
@@ -391,6 +399,12 @@ const response = await fetch('https://kards.live.1939api.com/session', {
     platform_type: 'Windows',
     app_guid: 'Kards',
     version: 'Kards 1.61.27589.launcher',
+    platform_info: JSON.stringify({
+      device_profile: 'Windows',
+      hash: process.env.KARDS_HW_HASH ?? '<REDACTED_HARDWARE_HASH>',
+      locale: 'en-US'
+    }),
+    platform_version: 'Windows 10 (22H2) [10.0.19045.6466] ',
     account_linking: '',
     language: 'zh-Hans',
     automatic_account_creation: true,

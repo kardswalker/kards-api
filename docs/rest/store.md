@@ -249,7 +249,7 @@ console.log(store.currency, store.groups.length)
 
 <ApiBadge method="POST" /> `/store/v2/txn`
 
-> 使用金币或钻石购买商店中的指定商品（`offerId`）。
+> 使用金币、钻石、每日免费领取或**法币直购**购买商店中的指定商品（`offerId`）。
 
 - **Base URL**：`https://kards.live.1939api.com`
 - **认证要求**：需要 `Authorization: JWT <jwt>`
@@ -273,11 +273,15 @@ console.log(store.currency, store.groups.length)
 | `offerId` | `number` | 是 | 商品编号（来自 `GET /store/v2/` 中的 `offerId`） |
 | `groupId` | `number` | 推荐 | 所属商品分组 ID（来自 `GET /store/v2/` 中的 `groupId`） |
 | `group` | `number` | 推荐 | 所属商品分组序号（来自 `GET /store/v2/` 中的 `group`） |
-| `transactionType` | `number` | 是 | 支付/交易类型：`1` = 金币购买，`3` = 钻石购买，`4` = 每日免费商品领取 |
+| `transactionType` | `number` | 是 | 支付/交易类型：`1` = 金币购买，`2` = 法币直购（创建外部支付订单），`3` = 钻石购买，`4` = 每日免费商品领取 |
 | `language` | `string` | 推荐 | 客户端语言代码（如 `"zh-hans"`） |
 | `provider` | `string` | 推荐 | 支付渠道标识（如 `"xsolla"`） |
 
-### 响应结构 (`200 OK`)
+### 响应结构
+
+#### 1. 游戏内货币 / 免费领取 (`200 OK`)
+
+当 `transactionType` 为 `1`（金币）、`3`（钻石）或 `4`（每日免费领取）时，直接完成发放并返回商品回执：
 
 ```json
 {
@@ -307,6 +311,29 @@ console.log(store.currency, store.groups.length)
   "status": 200
 }
 ```
+
+#### 2. 法币直购下单 (`201 Created`)
+
+当 `transactionType` 为 `2`（法币直购）时，服务端创建外部支付订单并返回收银台跳转凭据（见 [StoreCheckoutResponse](/reference/models#商店交易凭据与购买-storereceiptsresponse-storepurchaseresponse)）：
+
+```json
+{
+  "message": "OK",
+  "receiptId": 300000002,
+  "status": 201,
+  "token": "<REDACTED_XSOLLA_ACCESS_TOKEN>",
+  "url": "https://secure.xsolla.com/paystation3",
+  "useNative": false
+}
+```
+
+| 字段 | 类型 | 说明 |
+| :--- | :--- | :--- |
+| `receiptId` | `number` | 本次支付订单编号 |
+| `status` | `number` | 状态码（`201`） |
+| `url` | `string` | 外部收银台基础地址（如 `https://secure.xsolla.com/paystation3`） |
+| `token` | `string` | 本次支付会话的 `access_token` |
+| `useNative` | `boolean` | 是否使用原生客户端支付组件；为 `false` 时客户端在浏览器/内嵌 WebView 中打开 `<url>?access_token=<token>` 完成支付 |
 
 ::: tip 统一的 `RewardItem` 物品结构
 响应中 `receipts[].items` 采用 KARDS 全站统一的 [`RewardItem`](/reference/models#统一奖励物品-rewarditem) 结构（`{ data: { itemType, ... }, qty }`），与 `GET /store/v2/`、每日登录奖励（`login-reward`）、军需箱（`crate/claim`）及国家等级奖励完全一致。

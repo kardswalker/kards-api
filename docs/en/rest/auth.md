@@ -57,8 +57,8 @@ Illustrative `provider: "device_id"` login payload with sensitive identifiers re
 | `version` | `string` | Yes | Client version string (matches `build` in observed captures) |
 | `app_guid` | `string` | Yes | Application identifier, `"Kards"` |
 | `platform_type` | `string` | Yes | OS platform name, e.g. `"Windows"` |
-| `platform_version` | `string` | No | Detailed OS version string |
-| `platform_info` | `string` | No | **Stringified JSON** containing hardware and locale telemetry (see table below) |
+| `platform_version` | `string` | Yes | Detailed OS version string |
+| `platform_info` | `string` | Yes | **Stringified JSON** containing hardware and locale telemetry (see table below) |
 | `account_linking` | `string` | No | Account-linking token/parameter; empty string `""` for standard login |
 | `language` | `string` | Recommended | Client UI locale code, e.g. `"zh-Hans"` |
 | `automatic_account_creation` | `boolean` | No | Automatically creates a new KARDS account if the device identifier is not bound to any account (`true`) |
@@ -331,6 +331,8 @@ curl -X POST "https://kards.live.1939api.com/session" \
     "platform_type": "Windows",
     "app_guid": "Kards",
     "version": "Kards 1.61.27589.launcher",
+    "platform_info": "{\"device_profile\":\"Windows\",\"hash\":\"<REDACTED_HARDWARE_HASH>\",\"locale\":\"en-US\"}",
+    "platform_version": "Windows 10 (22H2) [10.0.19045.6466] ",
     "account_linking": "",
     "language": "zh-Hans",
     "automatic_account_creation": true,
@@ -359,6 +361,12 @@ payload = {
     "platform_type": "Windows",
     "app_guid": "Kards",
     "version": "Kards 1.61.27589.launcher",
+    "platform_info": json.dumps({
+        "device_profile": "Windows",
+        "hash": os.environ["KARDS_HW_HASH"],
+        "locale": "en-US",
+    }),
+    "platform_version": "Windows 10 (22H2) [10.0.19045.6466] ",
     "account_linking": "",
     "language": "zh-Hans",
     "automatic_account_creation": True,
@@ -389,6 +397,12 @@ const response = await fetch('https://kards.live.1939api.com/session', {
     platform_type: 'Windows',
     app_guid: 'Kards',
     version: 'Kards 1.61.27589.launcher',
+    platform_info: JSON.stringify({
+      device_profile: 'Windows',
+      hash: process.env.KARDS_HW_HASH ?? '<REDACTED_HARDWARE_HASH>',
+      locale: 'en-US'
+    }),
+    platform_version: 'Windows 10 (22H2) [10.0.19045.6466] ',
     account_linking: '',
     language: 'zh-Hans',
     automatic_account_creation: true,

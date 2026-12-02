@@ -105,8 +105,8 @@ export interface SessionLoginRequest {
   platform_type: string
   app_guid: string
   version: string
-  platform_info?: string
-  platform_version?: string
+  platform_info: string
+  platform_version: string
   account_linking?: string
   language?: string
   automatic_account_creation?: boolean
@@ -633,6 +633,15 @@ export interface StorePurchaseResponse {
   receiptId: number
   receipts: StoreReceipt[]
   status: number
+}
+
+export interface StoreCheckoutResponse {
+  message: string
+  receiptId: number
+  status: number
+  token: string
+  url: string
+  useNative: boolean
 }
 
 export interface RedeemCodeResponse {

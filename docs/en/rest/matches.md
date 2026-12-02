@@ -1,6 +1,6 @@
 # Matches & Matchmaking
 
-This module covers live-verified matchmaking, match start, mulligan, action sync, reconnect check, and post-match summary (including First Win of the Day) endpoints, alongside reference-based queue cancel, single-player lobby, spectate, and replay endpoints.
+This module covers live-verified matchmaking (including AI/single-player matches), match start, mulligan, action sync, reconnect check, and post-match summary (including First Win of the Day) endpoints, alongside reference-based queue cancel, spectate, and replay endpoints.
 
 - **Base URL**: `https://kards.live.1939api.com`
 - **Auth**: All endpoints require `Authorization: JWT <jwt>`
@@ -87,7 +87,7 @@ On defeat (`winner: false`), responses typically include only `faction`, `is_dou
 
 ## Lobby & Match Flow (Verified)
 
-The core matchmaking, ready handshake, mulligan, and match action sync endpoints below have been verified via live in-match captures (single-player lobby, queue cancel, spectate, and replay remain reference-based).
+The core matchmaking, single-player/AI lobby, ready handshake, mulligan, and match action sync endpoints below have been verified via live in-match captures (queue cancel, spectate, and replay remain reference-based).
 
 ### Matchmaking Lobby
 
@@ -99,9 +99,19 @@ The core matchmaking, ready handshake, mulligan, and match action sync endpoints
     "extra_data": " validate_turn_switches:1 "
   }
   ```
+- <ApiBadge method="POST" /> `/singleplayerlobby` — Start a single-player / ranked AI match lobby (`201 Created`, plain text `OK`):
+  ```json
+  {
+    "player_id": 10000001,
+    "deck_id": 20000001,
+    "extra_data": {
+      "match_type": "battle",
+      "validate_turn_switches": 1
+    }
+  }
+  ```
 - <ApiBadge method="DELETE" /> `/lobbyplayers` — Leave matchmaking queue (JSON body containing `player_id`, reference)
 - <ApiBadge method="DELETE" /> `/lobbyplayers/leave` — Leave matchmaking queue (query variant: `?playerId={player_id}`, reference)
-- <ApiBadge method="POST" /> `/singleplayerlobby` — Start a single-player / AI lobby (reference)
 
 ### Match Lifecycle (`/matches/v2/`)
 

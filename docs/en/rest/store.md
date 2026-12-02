@@ -249,7 +249,7 @@ console.log(store.currency, store.groups.length)
 
 <ApiBadge method="POST" /> `/store/v2/txn`
 
-> Purchases an in-game store offer (`offerId`) using Gold or Diamonds.
+> Purchases an in-game store offer (`offerId`) using Gold, Diamonds, a daily free claim, or **real-money checkout**.
 
 - **Base URL**: `https://kards.live.1939api.com`
 - **Auth**: Required (`Authorization: JWT <jwt>`)
@@ -273,11 +273,15 @@ console.log(store.currency, store.groups.length)
 | `offerId` | `number` | Yes | Offer ID from `GET /store/v2/` |
 | `groupId` | `number` | Recommended | Store group ID from `GET /store/v2/` |
 | `group` | `number` | Recommended | Store group index from `GET /store/v2/` |
-| `transactionType` | `number` | Yes | Transaction type: `1` = Gold, `3` = Diamonds, `4` = Free daily offer |
+| `transactionType` | `number` | Yes | Transaction type: `1` = Gold, `2` = Real-money checkout, `3` = Diamonds, `4` = Free daily offer |
 | `language` | `string` | Recommended | Client locale code (e.g. `"zh-hans"`) |
 | `provider` | `string` | Recommended | Payment provider identifier (e.g. `"xsolla"`) |
 
-### Response (`200 OK`)
+### Response
+
+#### 1. In-Game Currency / Free Claim (`200 OK`)
+
+For `transactionType` `1` (Gold), `3` (Diamonds), or `4` (free daily offer), the items are granted immediately:
 
 ```json
 {
@@ -307,6 +311,29 @@ console.log(store.currency, store.groups.length)
   "status": 200
 }
 ```
+
+#### 2. Real-Money Checkout (`201 Created`)
+
+For `transactionType` `2`, the server creates an external payment order and returns checkout credentials (see [StoreCheckoutResponse](/en/reference/models#store-receipts-purchases-storereceiptsresponse-storepurchaseresponse)):
+
+```json
+{
+  "message": "OK",
+  "receiptId": 300000002,
+  "status": 201,
+  "token": "<REDACTED_XSOLLA_ACCESS_TOKEN>",
+  "url": "https://secure.xsolla.com/paystation3",
+  "useNative": false
+}
+```
+
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `receiptId` | `number` | Created order/receipt ID |
+| `status` | `number` | Status code (`201`) |
+| `url` | `string` | External checkout base URL (e.g. `https://secure.xsolla.com/paystation3`) |
+| `token` | `string` | Checkout session `access_token` |
+| `useNative` | `boolean` | Whether to use a native payment UI; when `false`, the client opens `<url>?access_token=<token>` in a browser/webview |
 
 ::: tip Unified `RewardItem` Schema
 `receipts[].items` uses the unified KARDS [`RewardItem`](/en/reference/models#unified-reward-item-rewarditem) structure (`{ data: { itemType, ... }, qty }`), identical to `GET /store/v2/`, `login-reward`, `crate/claim`, and national level rewards.
