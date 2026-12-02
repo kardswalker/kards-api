@@ -6,10 +6,10 @@
 
 | 项目 | 约定值 | 说明 |
 | :--- | :--- | :--- |
-| **REST Base URL** | `https://kards.live.1939api.com` | 所有 REST HTTP 接口均以此作为基准地址 |
-| **WebSocket 地址** | `待补充` | 详见 [WebSocket 协议与总览](/websocket/) |
+| **REST Base URL** | `https://kards.live.1939api.com` | 所有 RESTful HTTP 接口均以此作为基准地址 |
+| **WebSocket 地址** | `wss://ws.live.1939api.com/ws` | 由 [`POST /session`](/rest/auth) 的 `server_options.websocketurl` 下发，详见 [WebSocket 协议与总览](/websocket/) |
 | **版本号策略** | 无固定版本号 | 不预设 `/v1` 等全局固定版本前缀 |
-| **通信协议** | REST HTTP + WebSocket | 请求与实时推送混合使用 |
+| **通信协议** | RESTful HTTP + WebSocket | 请求与实时推送混合使用 |
 | **数据格式** | JSON (`UTF-8`) | 详见 [公共请求头与响应结构](/guide/conventions) |
 
 ## 文档结构导航
@@ -18,7 +18,7 @@
 - **[公共请求头与响应结构](/guide/conventions)**：通用 Header、HTTP 方法语义、统一响应包裹与字段格式。
 - **[错误码说明](/guide/errors)**：HTTP 状态码、业务错误码及 WebSocket 关闭码。
 - **[注意事项](/guide/notes)**：限流重试、缓存策略、凭证脱敏及合规建议。
-- **[REST HTTP API](/rest/)**：按业务模块组织的 REST 接口文档。
+- **[RESTful HTTP API](/rest/)**：按业务模块组织的 REST 接口文档。
 - **[WebSocket API](/websocket/)**：实时长连接握手、心跳及双向事件消息。
 - **[数据模型](/reference/models)** & **[调用示例](/reference/examples)**：核心 Schema 与多语言示例代码。
 

@@ -1,6 +1,6 @@
 # 错误码说明
 
-本页汇总调用 KARDS REST HTTP 与 WebSocket 接口时可能遇到的状态码、业务错误码及连接关闭码。
+本页汇总调用 KARDS RESTful HTTP 与 WebSocket 接口时可能遇到的状态码、业务错误码及连接关闭码。
 
 ## HTTP 状态码
 
@@ -19,13 +19,11 @@
 
 ## 业务错误码
 
-::: info 待补充
-以下表格用于记录 KARDS 服务端返回的具体业务错误码（如错误码枚举、触发条件及排查建议），将在整理具体接口时逐步填充。
-:::
+RESTful 接口错误响应统一包含 `error`（含 `code` 与 `description`）、`message` 与 `status_code` 字段（详见 [ApiErrorResponse](/reference/models#错误响应模型-apierrorresponse)）。以下表格记录已实测的业务错误码：
 
-| 错误码 (`code`) | 关联 HTTP 状态码 | 说明 | 建议处理 |
-| :--- | :--- | :--- | :--- |
-| `TBD` | `TBD` | 待补充 | 待补充 |
+| `error.code` | `error.description` | 关联 HTTP 状态码 | 说明 | 建议处理 |
+| :--- | :--- | :--- | :--- | :--- |
+| `user_error` | `USER_NOT_FOUND` | `404` | 未找到对应账号（例如关闭 `automatic_account_creation` 后使用未绑定账号的 `device_id` 登录 `POST /session`） | 开启 `automatic_account_creation` 或引导用户绑定账号 |
 
 ## WebSocket 关闭码与错误帧
 

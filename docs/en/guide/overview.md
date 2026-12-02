@@ -6,10 +6,10 @@ Welcome to the **KARDS API Community Documentation**. This site provides structu
 
 | Item | Convention | Notes |
 | :--- | :--- | :--- |
-| **REST Base URL** | `https://kards.live.1939api.com` | Base origin for all REST HTTP endpoints |
-| **WebSocket Endpoint** | `TBD` | See [WebSocket Overview](/en/websocket/) |
+| **REST Base URL** | `https://kards.live.1939api.com` | Base origin for all RESTful HTTP endpoints |
+| **WebSocket Endpoint** | `wss://ws.live.1939api.com/ws` | Returned via `server_options.websocketurl` in [`POST /session`](/en/rest/auth); see [WebSocket Overview](/en/websocket/) |
 | **Versioning** | No fixed version | No global fixed `/v1` path prefix |
-| **Protocols** | REST HTTP + WebSocket | Hybrid request/response and real-time messaging |
+| **Protocols** | RESTful HTTP + WebSocket | Hybrid request/response and real-time messaging |
 | **Payload Format** | JSON (`UTF-8`) | See [Headers & Response Format](/en/guide/conventions) |
 
 ## Documentation Map
@@ -18,7 +18,7 @@ Welcome to the **KARDS API Community Documentation**. This site provides structu
 - **[Headers & Response Format](/en/guide/conventions)**: Shared headers, HTTP method badges, response envelopes, and data conventions.
 - **[Error Codes](/en/guide/errors)**: Standard HTTP statuses, business error codes, and WebSocket close codes.
 - **[Notes & Best Practices](/en/guide/notes)**: Rate limiting, caching, token redaction, and ToS compliance.
-- **[REST HTTP API](/en/rest/)**: Module-by-module REST endpoint specifications.
+- **[RESTful HTTP API](/en/rest/)**: Module-by-module REST endpoint specifications.
 - **[WebSocket API](/en/websocket/)**: Handshake, heartbeat, reconnection, and bidirectional events.
 - **[Data Models](/en/reference/models)** & **[Code Examples](/en/reference/examples)**: Shared schemas and multi-language client snippets.
 

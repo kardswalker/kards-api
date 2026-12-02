@@ -19,13 +19,11 @@ This page documents standard HTTP status codes, KARDS domain error codes, and We
 
 ## Domain Error Codes
 
-::: info TBD
-Specific KARDS error codes (`code` enums, associated HTTP statuses, and troubleshooting steps) will be cataloged here as endpoints are documented.
-:::
+RESTful error responses return a top-level `error` object (`code` and `description`), `message`, and `status_code` (see [ApiErrorResponse](/en/reference/models#error-payload-apierrorresponse)). Verified domain error codes:
 
-| Error Code (`code`) | HTTP Status | Description | Recommended Action |
-| :--- | :--- | :--- | :--- |
-| `TBD` | `TBD` | To be documented | To be documented |
+| `error.code` | `error.description` | HTTP Status | Description | Recommended Action |
+| :--- | :--- | :--- | :--- | :--- |
+| `user_error` | `USER_NOT_FOUND` | `404` | Account not found (e.g., calling `POST /session` with an unbound `device_id` when `automatic_account_creation` is `false`) | Enable `automatic_account_creation` or prompt account linking |
 
 ## WebSocket Close & Error Codes
 

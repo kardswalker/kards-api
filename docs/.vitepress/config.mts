@@ -40,7 +40,7 @@ export default defineConfig({
       label: '简体中文',
       lang: 'zh-CN',
       title: 'KARDS API 文档',
-      description: '二战卡牌游戏 KARDS 官方 API 社区文档（REST HTTP & WebSocket）',
+      description: '二战卡牌游戏 KARDS 官方 API 社区文档（RESTful HTTP & WebSocket）',
       themeConfig: {
         nav: [
           { text: '指南', link: '/guide/overview' },
@@ -61,10 +61,17 @@ export default defineConfig({
             ]
           },
           {
-            text: 'REST HTTP API',
+            text: 'RESTful HTTP API',
             collapsed: false,
             items: [
-              { text: 'REST 总览', link: '/rest/' }
+              { text: 'REST 总览', link: '/rest/' },
+              { text: '系统与配置', link: '/rest/system' },
+              { text: '认证与会话', link: '/rest/auth' },
+              { text: '玩家与档案', link: '/rest/player' },
+              { text: '卡牌与卡组', link: '/rest/cards' },
+              { text: '对局与匹配', link: '/rest/matches' },
+              { text: '竞技场', link: '/rest/draft' },
+              { text: '商店与活动', link: '/rest/store' }
             ]
           },
           {
@@ -112,7 +119,7 @@ export default defineConfig({
       lang: 'en-US',
       link: '/en/',
       title: 'KARDS API Docs',
-      description: 'Community documentation for the KARDS WWII card game API (REST HTTP & WebSocket)',
+      description: 'Community documentation for the KARDS WWII card game API (RESTful HTTP & WebSocket)',
       themeConfig: {
         nav: [
           { text: 'Guide', link: '/en/guide/overview' },
@@ -133,10 +140,17 @@ export default defineConfig({
             ]
           },
           {
-            text: 'REST HTTP API',
+            text: 'RESTful HTTP API',
             collapsed: false,
             items: [
-              { text: 'REST Overview', link: '/en/rest/' }
+              { text: 'REST Overview', link: '/en/rest/' },
+              { text: 'System & Config', link: '/en/rest/system' },
+              { text: 'Auth & Session', link: '/en/rest/auth' },
+              { text: 'Player & Profile', link: '/en/rest/player' },
+              { text: 'Cards & Decks', link: '/en/rest/cards' },
+              { text: 'Matches & Matchmaking', link: '/en/rest/matches' },
+              { text: 'Draft', link: '/en/rest/draft' },
+              { text: 'Store & Events', link: '/en/rest/store' }
             ]
           },
           {

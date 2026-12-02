@@ -5,7 +5,7 @@
 > 简要说明该接口的功能与使用场景。 / Brief summary of what this endpoint does and when to use it.
 
 - **Base URL**：`https://kards.live.1939api.com`
-- **认证要求 / Auth**：需要 Bearer Token（见 [认证与鉴权](/guide/authentication)） / Required (see [Authentication](/en/guide/authentication))
+- **认证要求 / Auth**：需要 `JWT` 令牌（见 [认证与鉴权](/guide/authentication)） / Required (see [Authentication](/en/guide/authentication))
 - **限流说明 / Rate Limit**：待补充 / TBD
 
 ## 请求头 / Request Headers
@@ -14,7 +14,7 @@
 
 | Header | 类型 / Type | 必填 / Required | 说明 / Description |
 | :--- | :--- | :--- | :--- |
-| `Authorization` | `string` | 是 / Yes | `Bearer <token>` |
+| `Authorization` | `string` | 是 / Yes | `JWT <jwt>` |
 
 ## 路径参数 / Path Parameters
 
@@ -81,7 +81,7 @@
 
 ```bash [cURL]
 curl -X GET "https://kards.live.1939api.com/path/to/endpoint" \
-  -H "Authorization: Bearer <REDACTED_TOKEN>" \
+  -H "Authorization: JWT <REDACTED_JWT>" \
   -H "Accept: application/json"
 ```
 

@@ -1,56 +1,64 @@
 # Authentication
 
-This page outlines the authentication and authorization architecture for both KARDS REST HTTP and WebSocket APIs. Exact field names and token formats will be updated as concrete endpoint details are added.
+This page describes the authentication and session lifecycle for the KARDS RESTful HTTP and WebSocket APIs.
 
 ## Authentication Flow Overview
 
+After launch, the official client executes the following bootstrap and login sequence (see [System & Config](/en/rest/system) and [Auth & Session](/en/rest/auth)):
+
 ```text
-+--------+       1. Login / Credential Exchange (TBD)      +--------------------------+
-| Client | ----------------------------------------------> | https://kards.live.1939api.com |
-+--------+                                                 +--------------------------+
-    |                                                                  |
-    | <-------------- 2. Session Credentials / Token (TBD) ------------+
++--------+     1. GET /config & GET / (config & discovery)  +-------------------------------+
+| Client | -----------------------------------------------> | https://kards.live.1939api.com |
++--------+                                                  +-------------------------------+
     |
-    |  3. Attach token to REST headers or WebSocket handshake
-    +------------------------------------------------------------------>
+    |  2. POST /session (device_id or account credentials)
+    | ---------------------------------------------------------->
+    |
+    | <------- 3. RS256 JWT (24h lifetime) & websocketurl ------
+    |
+    |  4. Use session token for REST APIs & wss://ws.live.1939api.com/ws
+    +----------------------------------------------------------->
 ```
 
 ## Obtaining Credentials
 
-::: info TBD
-The following details will be filled in once verified against actual auth endpoints:
-- Login / token exchange endpoint path (e.g., Steam or account credential exchange)
-- Required request parameters and client/device identifiers
-- Returned token fields (access token, refresh token, expiration timestamp, etc.)
-:::
+Currently verified via [`POST /session`](/en/rest/auth):
+
+- **Device-ID Auto-Login (`provider: "device_id"`)**:
+  - On Windows, the client reads `device_id` and `device_password` from the registry key `HKEY_CURRENT_USER\SOFTWARE\Kards`.
+  - It submits `username: "device:<device_id>"` and `password: "<device_password>"`. When `automatic_account_creation` is `true`, a new KARDS account is created automatically if the device identifier is not bound to any account.
+  - Players can also link a registered KARDS account to this device identifier or log in via other providers (e.g., email/Steam, samples TBD).
+- **Issued Credentials**:
+  - `jwt`: Standard **RS256**-signed JWT (`iss: "kards-backend"`), valid for **24 hours** (`exp - iat = 86400` seconds).
+  - `jti`: Unique session identifier matching the `jti` claim inside `jwt`.
+  - `server_options.websocketurl`: Provides the live WebSocket endpoint `wss://ws.live.1939api.com/ws`.
 
 ## Attaching Credentials
 
-### REST HTTP Requests
+### RESTful HTTP Requests
 
-Credentials are typically sent via an HTTP request header (exact header name and scheme to be confirmed):
+Verified from post-login requests: authenticated RESTful HTTP calls pass `jwt` in the `Authorization` header using the **`JWT` scheme (not `Bearer`)**:
 
 ```http
-Authorization: Bearer <YOUR_TOKEN>
+Authorization: JWT <YOUR_JWT>
 ```
 
 > Avoid passing long-lived credentials in URL query parameters where they may be logged by proxies or browser history.
 
 ### WebSocket Connections
 
-WebSocket authentication generally happens in one of two ways (to be confirmed for KARDS):
+The WebSocket endpoint is `wss://ws.live.1939api.com/ws` (returned in `POST /session` under `server_options.websocketurl`). Verified handshake requirements:
 
-1. **Handshake phase**: Via HTTP Upgrade headers or connection query parameters.
-2. **Initial frame**: Sending an authentication message (e.g., `auth` / `hello`) immediately after the socket opens.
+1. **Raw JWT in Header**: Pass `Authorization: <jwt>` (**without** a `JWT ` or `Bearer ` prefix, unlike RESTful HTTP which uses `Authorization: JWT <jwt>`).
+2. **Subprotocol**: Include `Sec-WebSocket-Protocol: wss`.
 
 ## Token Lifecycle & Refresh
 
-- **Expiration**: TBD
-- **Refresh Flow**: TBD (when receiving `401 Unauthorized` or an auth-expired error code, refresh or re-authenticate)
-- **Session Concurrency**: TBD (whether logging in from a new client invalidates existing tokens)
+- **Lifetime**: `jwt` is valid for **24 hours** (`86400` seconds).
+- **Refresh Flow**: TBD (whether clients re-call `POST /session` or use a dedicated refresh/heartbeat endpoint on `401 Unauthorized`).
 
 ## Security & Redaction
 
-- **Never commit real credentials**: Always replace real tokens, cookies, and account secrets with placeholders such as `<REDACTED_TOKEN>`.
-- **Use environment variables**: Load tokens from environment variables or a secret manager rather than hardcoding them in source files.
-- **Redact logs**: Strip `Authorization`, `Cookie`, and auth payload fields before storing or sharing debug logs.
+- **Never commit real credentials**: Always replace real JWTs, device IDs, device passwords, hardware hashes, and player IDs with placeholders such as `<REDACTED_JWT>` or `<REDACTED_DEVICE_ID>`.
+- **Use environment variables**: Load credentials from environment variables or a secret manager rather than hardcoding them in source files.
+- **Redact logs**: Strip `Authorization`, `jwt`, `jti`, `username`, and `password` before storing or sharing debug logs.

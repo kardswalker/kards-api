@@ -1,12 +1,12 @@
 # Code Examples
 
-This page provides starter client snippets for both REST HTTP requests and WebSocket connections.
+This page provides starter client snippets for both RESTful HTTP requests and WebSocket connections.
 
 ::: warning Note
 The path (`/example/endpoint`), WebSocket URL, and token below are **placeholders** demonstrating headers, error handling, and structure. Replace them with real paths and credentials from the endpoint docs.
 :::
 
-## REST HTTP Example
+## RESTful HTTP Example
 
 Sending an authenticated `GET` request to `https://kards.live.1939api.com` with basic rate-limit handling:
 
@@ -15,7 +15,7 @@ Sending an authenticated `GET` request to `https://kards.live.1939api.com` with 
 ```bash [cURL]
 curl -i -X GET "https://kards.live.1939api.com/example/endpoint" \
   -H "Accept: application/json" \
-  -H "Authorization: Bearer <REDACTED_TOKEN>"
+  -H "Authorization: JWT <REDACTED_JWT>"
 ```
 
 ```python [Python]
@@ -29,7 +29,7 @@ def fetch_example() -> dict:
     url = f"{BASE_URL}/example/endpoint"
     headers = {
         "Accept": "application/json",
-        "Authorization": f"Bearer {TOKEN}",
+        "Authorization": f"JWT {TOKEN}",
         "User-Agent": "kards-community-client/1.0",
     }
     resp = requests.get(url, headers=headers, timeout=10)
@@ -52,7 +52,7 @@ async function fetchExample<T>(): Promise<T> {
     method: 'GET',
     headers: {
       Accept: 'application/json',
-      Authorization: `Bearer ${TOKEN}`,
+      Authorization: `JWT ${TOKEN}`,
       'User-Agent': 'kards-community-client/1.0'
     }
   })
@@ -74,9 +74,9 @@ fetchExample().then(console.log).catch(console.error)
 
 :::
 
-## WebSocket Example (Placeholder)
+## WebSocket Example
 
-Basic WebSocket connection skeleton for receiving JSON messages and logging close events:
+Connecting to `wss://ws.live.1939api.com/ws` with the raw `jwt` and `wss` subprotocol:
 
 ::: code-group
 
@@ -86,40 +86,48 @@ import json
 import os
 import websockets
 
-WS_URL = "wss://example-ws-endpoint.invalid"  # TBD: replace with actual WebSocket URL
-TOKEN = os.environ.get("KARDS_TOKEN", "<REDACTED_TOKEN>")
+WS_URL = "wss://ws.live.1939api.com/ws"
+TOKEN = os.environ.get("KARDS_JWT", "<REDACTED_JWT>")
 
 async def main() -> None:
-    headers = {"Authorization": f"Bearer {TOKEN}"}
-    async with websockets.connect(WS_URL, additional_headers=headers) as ws:
+    headers = {
+        "Authorization": TOKEN,  # Note: raw JWT with NO "JWT " prefix
+        "Origin": "http://ws.live.1939api.com",
+    }
+    async with websockets.connect(
+        WS_URL,
+        additional_headers=headers,
+        subprotocols=["wss"],
+    ) as ws:
         async for raw_msg in ws:
             payload = json.loads(raw_msg)
-            print("Received:", payload)
+            print(f"[{payload.get('channel')}] {payload.get('message')}")
 
 if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-```ts [TypeScript]
-const WS_URL = 'wss://example-ws-endpoint.invalid' // TBD: replace with actual WebSocket URL
+```ts [TypeScript (Node.js)]
+// Browser WebSocket API cannot set custom Authorization headers; use a server-side client like 'ws'
+import WebSocket from 'ws'
 
-const ws = new WebSocket(WS_URL)
+const WS_URL = 'wss://ws.live.1939api.com/ws'
+const jwt = process.env.KARDS_JWT ?? '<REDACTED_JWT>'
 
-ws.addEventListener('open', () => {
-  console.log('WebSocket connected')
+const ws = new WebSocket(WS_URL, ['wss'], {
+  headers: {
+    Authorization: jwt, // Note: raw JWT with NO "JWT " prefix
+    Origin: 'http://ws.live.1939api.com'
+  }
 })
 
-ws.addEventListener('message', (event) => {
-  const payload = JSON.parse(String(event.data))
+ws.on('open', () => console.log('WebSocket connected'))
+ws.on('message', (data) => {
+  const payload = JSON.parse(data.toString())
   console.log('Received:', payload)
 })
-
-ws.addEventListener('close', (event) => {
-  console.log(`Closed: code=${event.code}, reason=${event.reason}`)
-})
-
-ws.addEventListener('error', (error) => {
-  console.error('WebSocket error:', error)
+ws.on('close', (code, reason) => {
+  console.log(`Closed: code=${code}, reason=${reason.toString()}`)
 })
 ```
 

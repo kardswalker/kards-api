@@ -4,13 +4,13 @@ layout: home
 hero:
   name: KARDS API
   text: Unofficial Community Docs
-  tagline: API reference for the KARDS WWII collectible card game (REST HTTP & WebSocket)
+  tagline: API reference for the KARDS WWII collectible card game (RESTful HTTP & WebSocket)
   actions:
     - theme: brand
       text: Overview & Disclaimer
       link: /en/guide/overview
     - theme: alt
-      text: REST HTTP API
+      text: RESTful HTTP API
       link: /en/rest/
     - theme: alt
       text: WebSocket API
@@ -34,5 +34,5 @@ This is an **unofficial, community-maintained** documentation project and is **n
 ## Base URL Conventions
 
 - **REST Base URL**: `https://kards.live.1939api.com`
-- **WebSocket Endpoint**: TBD (see [WebSocket Overview](/en/websocket/))
+- **WebSocket Endpoint**: `wss://ws.live.1939api.com/ws` (returned by [`POST /session`](/en/rest/auth); see [WebSocket Overview](/en/websocket/))
 - **Versioning**: No fixed global version prefix (such as `/v1`) is assumed. Any endpoint-specific path or header requirements will be noted on the corresponding page.
